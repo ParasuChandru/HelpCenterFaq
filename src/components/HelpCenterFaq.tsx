@@ -15,6 +15,7 @@ export const HelpCenterFaq: React.FC = () => {
   const [filteredFaqs, setFilteredFaqs] = useState<FAQ[]>([]);
   const [selectedCategory, setSelectedCategory] = useState('Booking');
   const [loading, setLoading] = useState(false);
+  const [chatStarted, setChatStarted] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -34,6 +35,11 @@ export const HelpCenterFaq: React.FC = () => {
       )
     );
   }, [search, faqList]);
+
+  const handleLiveChat = () => {
+    setChatStarted(true);
+    // TODO: Integrate with actual chat service
+  };
 
   return (
     <div>
@@ -64,7 +70,13 @@ export const HelpCenterFaq: React.FC = () => {
       ) : (
         <ul>
           {filteredFaqs.length === 0 ? (
-            <li>No FAQs found. Try another keyword or contact support.</li>
+            <>
+              <li>No FAQs found. Try another keyword or contact support.</li>
+              <button onClick={handleLiveChat} style={{marginTop: 12, padding: '6px 12px'}}>
+                Need more help? Start Live Chat
+              </button>
+              {chatStarted && <div>Live chat started! (Demo placeholder)</div>}
+            </>
           ) : (
             filteredFaqs.map(faq => (
               <li key={faq.id}>
